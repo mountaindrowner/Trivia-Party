@@ -164,7 +164,16 @@ window.JM = (() => {
   const hostSend = (m) => { try { ws.send(JSON.stringify(m)); } catch (e) {} };
   const byId = (id) => players.find((p) => p.id === id);
   const cast = () => players.filter((p) => !p.audience);
-  function step() { for (const t of timers) { clearTimeout(t); clearInterval(t); } timers.clear(); return ++token; }
+  /* A new step (the next game, a skip, the wrap-up) cancels the last one's timers and ends whatever it was waiting
+     for ("everyone found each other, or time's up"), so a skipped game always stops. */
+  const gates = new Set();
+  function step() {
+    for (const t of timers) { clearTimeout(t); clearInterval(t); }
+    timers.clear();
+    for (const end of gates) end();
+    gates.clear();
+    return ++token;
+  }
   const live = (t) => t === token;
   const wait = (ms, t = token) => new Promise((r) => { const h = setTimeout(() => { timers.delete(h); r(live(t)); }, ms); timers.add(h); });
   const every = (ms, fn) => { const h = setInterval(fn, ms); timers.add(h); return h; };
@@ -606,7 +615,12 @@ window.JM = (() => {
         return h;
       },
       /** A promise that a game can end early (everyone found each other). */
-      gate() { let end; const promise = new Promise((r) => { end = r; }); return { promise, end: () => end() }; },
+      gate() {
+        let end;
+        const promise = new Promise((r) => { end = r; });
+        if (live(t)) gates.add(end); else end();
+        return { promise, end: () => { gates.delete(end); end(); } };
+      },
     };
   }
 
