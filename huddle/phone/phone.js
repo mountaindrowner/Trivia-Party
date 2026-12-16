@@ -10,6 +10,8 @@
     dragon: "🐉", robot: "🤖", alien: "👾", ghost: "👻", ball: "🏀", guitar: "🎸", skate: "🛹", pizza: "🍕", crown: "👑", gem: "💎", cactus: "🌵", eagle2: "🦅",
     tent: "⛺", moon: "🌙", star: "⭐", pine: "🌲", mountain: "🏔️", canoe: "🛶", lantern: "🏮", bear: "🐻", raccoon: "🦝", deer: "🦌", hedgehog: "🦔",
     butterfly: "🦋", mushroom: "🍄", coffee: "☕", dango: "🍡", compass: "🧭", map: "🗺️", sparkles: "✨", snail: "🐌", beaver: "🦫",
+    tree: "🎄", snowman: "⛄", gift: "🎁", reindeer: "🦌", bell: "🔔", candle: "🕯️", cookie: "🍪", sock: "🧦", snowflake: "❄️", santa: "🎅",
+    angel: "👼", sleigh: "🛷", mitten: "🧤", candy: "🍬", ribbon: "🎀", penguin: "🐧", notes: "🎶", glowstar: "🌟",
   };
   const GAME = ["spark", "bonfire"].includes(document.documentElement.dataset.game) ? document.documentElement.dataset.game : "holy";
   let BRAND = {
@@ -26,6 +28,11 @@
   const divideMode = () => {
     document.documentElement.dataset.mode = "divide";
     BRAND = { ...BRAND, name: "Signal Divide", logo: "📡", face: "📡", find: "Your name is on the host's phone.", look: "Check your zone!" };
+  };
+  /* Jingle Mingle (the Bonfire site's Christmas pre-service mixer): snow and candy-cane red. */
+  const christmasMode = () => {
+    document.documentElement.dataset.mode = "christmas";
+    BRAND = { ...BRAND, name: "Jingle Mingle", logo: "🎄", face: "🎄", pick: "Pick your Christmas icon:", find: "Look for your name on the big screen.", look: "Look at the big screen!" };
   };
   const SAVE_KEY = { spark: "sparkwars-session", bonfire: "bonfire-session", holy: "holyhuddle-session" }[GAME];
   const SESSION_HOURS = 3;
@@ -80,6 +87,7 @@
       if (info.locked) { err.textContent = "That game is locked. Ask the host to unlock it."; return; }
       if (info.game === "lights-out") nightMode();
       if (info.game === "signal-divide") divideMode();
+      if (info.game === "jingle-mingle") christmasMode();
       avatarScreen(code, name, info);
     } },
       el("label", { for: "code" }, "Room code", codeIn),
@@ -126,6 +134,7 @@
       if (m.t === "hb") return;
       if (m.t === "hello" && m.game === "lights-out") nightMode();
       if (m.t === "hello" && m.game === "signal-divide") divideMode();
+      if (m.t === "hello" && m.game === "jingle-mingle") christmasMode();
       if (m.t === "hello") return line.send(JSON.stringify(how.join ? { t: "join", ...how.join } : { t: "rejoin", ...how.rejoin }));
       if (m.t === "joined") {
         retry = 0; setBar(null);
@@ -217,6 +226,8 @@
     if (kind === "write") return writeScreen(s);
     if (kind === "slots") return slotsScreen(s);
     if (kind === "slider") return sliderScreen(s);
+    // Jingle Mingle: the mixers (find your other half, your crew, bingo...): bonfire/christmas/mingle.js.
+    if (kind === "mingle" && window.JM_VIEW) return show(meCard(), window.JM_VIEW.view(s, { el, send, buzz }));
     // Signal Divide: the server's view of this player (bonfire/divide/view.js, built into the Bonfire phone page).
     if (kind === "divide" && window.SD_VIEW && s.view) return window.SD_VIEW.render(app, s.view, { el, send, buzz, host: false }, s.toast);
     // Lights Out: your secret card (bonfire/night/card.js, built into the Bonfire phone page).
@@ -455,7 +466,7 @@
     // A Lights Out code from the host's QR: show the night look from the start.
     // (Signal Divide too.)
     if (fromLink && GAME === "bonfire") fetch(api(`/api/rooms/${fromLink}`)).then((r) => (r.ok ? r.json() : null)).then((info) => {
-      const mode = info && { "lights-out": nightMode, "signal-divide": divideMode }[info.game];
+      const mode = info && { "lights-out": nightMode, "signal-divide": divideMode, "jingle-mingle": christmasMode }[info.game];
       if (mode && !me && !document.documentElement.dataset.mode) { const typed = document.getElementById("name"); mode(); joinScreen(fromLink, null, typed ? typed.value : undefined); }
     }).catch(() => {});
   }

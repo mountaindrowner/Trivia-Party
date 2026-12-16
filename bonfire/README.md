@@ -8,6 +8,7 @@ things about people they didn't know before.
 - **Play:** open `https://bonfire.thecrossroads.workers.dev/tv` on the TV or projector (a laptop is easiest) and
   click **Light the fire**. Everyone else goes to `bonfire.thecrossroads.workers.dev` on their phone, or scans the
   QR code, and types the 4-letter code.
+- **Jingle Mingle** (`/christmas`): the Christmas pre-service mixer people drop into. Below.
 - **Two more modes on this site:** **Lights Out** (`/night`, one night of wolves at camp, 3 to 12) and **Signal
   Divide** (`/divide`, two rooms and hidden teams, 6 to 20), both run from the host's phone with no TV. Below.
 - **Same bones as Spark Wars and Holy Huddle:** the room server and the phone page are in `../huddle/` (the
@@ -220,6 +221,49 @@ filling a bar toward a majority, Signal's rings broadcasting and Static's name g
   matches at 12, 13, 14 and 15 on a fast clock, `DIVIDE_FAST=1`, which only a local test server sets).
 - **Not in this version** (as the design says): in-app card sharing between phones, special powers, a 5-round mode,
   card swaps.
+
+## Jingle Mingle: the Christmas pre-service mixer (`christmas/`)
+
+For the 15 minutes or so before a Christmas service, on the screen people see as they come in. People drop in
+whenever they like: scan the QR code (always on screen), answer 3 quick Christmas questions, and you're in the next
+game. Most of the games are about getting up and finding people; every connection hangs an ornament on the big tree,
+and the whole room tries to light the star before service. A minute before service it wraps up on its own.
+
+**To run it:** open `https://bonfire.thecrossroads.workers.dev/christmas` on the TV or projector (a laptop is
+easiest), pick when service starts (in 10, 15, 20 or 30 minutes, or at a time), and tap **Start the mingle**. Then
+leave it: it runs itself. The small buttons in the bottom corner: ⏭ skip to the next game, **+5** five more minutes,
+🗣 the voice, 🎵 the music, ✕ wrap up now.
+
+**On the screen, all the time:** the countdown to service, how to join (QR code, address and code), and the tree:
+an ornament for every two people who connect, a bar toward lighting the star, and how many are here.
+
+**The games**, in a loop (each one starts with whoever is ready; anyone who drops in meanwhile gets the next one):
+
+| | Game | What you do | Length |
+| --- | --- | --- | --- |
+| 🎁 | **Gift Tags** | Your phone shows half a Christmas tag ("Jingle"). Find whoever has the other half ("Bells"), ask for their secret number, tap it in. Odd one out: Gold, Frankincense and Myrrh find each other. The TV shows which halves go together; the names light up as pairs find each other. | 2 min |
+| 🔮 | **Room Check** | From your seat: "Real tree or fake tree: what percent said Real tree?" Slide a guess; closest wins. Then wave at someone who answered differently. | 1 min |
+| 🎶 | **Carol Crews** | Your phone shows an ornament (🔴 Red Baubles) and one word of a carol. Find everyone with your ornament (the TV lists each crew), put your words together, pick the carol on your phones... then sing it together! | 2½ min |
+| 🗣️ | **Whose Is It?** | From your seat: someone's typed answer ("Cinnamon rolls on Christmas morning"); guess who wrote it. Then they stand up and wave. | 1¼ min |
+| 🎄 | **Mingle Bingo** | A 3x3 card of "find someone who..." (has a real tree, has been caroling, picks Elf), built from the room's own answers. Ask around, tap the square and their name; a different person for every square. A line is BINGO (the TV cheers). | 3 min |
+| 🤝 | **Christmas Twins** | You're matched with the person whose answers are most like yours (someone you haven't met yet, if possible). Find them, swap secret numbers, and see what you have in common. | 2 min |
+
+- **Strangers first:** Gift Tags and Christmas Twins pair people who haven't met yet tonight; Bingo has "someone
+  you haven't met" squares when the room is small.
+- **Something to talk about:** once you find your people, your phone shows what you have in common ("Both have a
+  real tree") and a question to ask each other ("What's a Christmas tradition you'd never skip?").
+- **Time-aware:** a game only starts if it fits before service; near the end, games are cut short.
+- **The wrap-up** (a minute before service): the TV shows how many connections the room made and says Merry
+  Christmas; every phone shows who you met ("Save a seat for someone you met"). At service time the TV goes quiet:
+  "Welcome. Service is starting."
+- **Questions** (`christmas/questions.js`): traditions, treats, movies and music, gifts, the Christmas story, winter,
+  just for fun, memories. Light and easy for every age, never personal. Each answer has a "find someone who..." line
+  for bingo. Plus 45 Gift Tags, 21 carols (3 to 6 words) and 20 crew ornaments.
+- **Sound:** a music box playing public-domain carols (calm ones while people gather, merry ones with sleigh bells
+  during the games), and the TV's own voice, with captions.
+- **Files:** `core.js` (the room, drop-in questions, the loop, the countdown, the tree, the wrap-up), `games.js`,
+  `questions.js`, `music.js`, `tv.css`, `index.html`; `mingle.js` and `mingle.css` are the phone's mixer screens
+  (built into the Bonfire phone page). Room type `jingle-mingle` (80 people). Test: `tests/e2e/christmas.cjs`.
 
 ## Ideas for later
 

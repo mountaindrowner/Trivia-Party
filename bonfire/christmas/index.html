@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1a2e">
+  <title>Jingle Mingle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Outfit:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="tv.css">
+</head>
+<body>
+  <!-- One 1280×720 stage, scaled to fit the screen: a snowy night, the countdown on top, the tree on the left, the games
+       on the right. -->
+  <div id="frame">
+    <div class="stagebox" data-scene="title">
+      <div class="sky" aria-hidden="true"><i class="moon"></i><i class="hills far"></i><i class="hills near"></i></div>
+      <div class="string" aria-hidden="true"></div>
+      <canvas class="snow" width="1280" height="720" aria-hidden="true"></canvas>
+      <header class="topbar" hidden></header>
+      <aside class="side" hidden></aside>
+      <main id="stage" aria-live="polite"></main>
+      <div class="caption" hidden><span class="who">🎄</span><span class="text"></span></div>
+      <nav class="controls" hidden aria-label="Host controls"></nav>
+    </div>
+  </div>
+  <script src="../../js/vendor/qrcode.js"></script>
+  <script src="questions.js"></script>
+  <script src="music.js"></script>
+  <script src="core.js"></script>
+  <script src="games.js"></script>
+  <script>JM.boot();</script>
+</body>
+</html>

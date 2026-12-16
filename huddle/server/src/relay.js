@@ -29,6 +29,10 @@ export const GAMES = {
   "signal-divide": { maxPlayers: 20, maxAudience: 0,
     avatars: ["tent", "moon", "star", "pine", "mountain", "canoe", "lantern", "bear", "raccoon", "deer", "hedgehog", "butterfly",
       "mushroom", "coffee", "dango", "compass", "map", "sparkles", "snail", "beaver", "fox", "owl", "guitar"] },
+  // Jingle Mingle, on the Bonfire site: the Christmas pre-service mixer. People drop in any time, so it's roomy.
+  "jingle-mingle": { maxPlayers: 80, maxAudience: 0,
+    avatars: ["tree", "snowman", "gift", "reindeer", "bell", "star", "candle", "cookie", "coffee", "sock", "snowflake", "santa",
+      "angel", "sleigh", "mitten", "candy", "ribbon", "penguin", "sheep", "camel", "dove", "owl", "notes", "glowstar"] },
   "lights-out": { maxPlayers: 12, maxAudience: 0,
     avatars: ["tent", "moon", "star", "pine", "mountain", "canoe", "lantern", "bear", "raccoon", "deer", "hedgehog", "butterfly",
       "mushroom", "coffee", "dango", "compass", "map", "sparkles", "snail", "beaver", "fox", "owl", "guitar"] },

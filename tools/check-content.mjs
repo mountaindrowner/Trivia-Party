@@ -1,8 +1,8 @@
-/* global THP, SPARK_DATA, SPARK_LINES, SPARK_VOICE, BONFIRE -- the game files this loads set these */
+/* global THP, SPARK_DATA, SPARK_LINES, SPARK_VOICE, BONFIRE, JM_DATA -- the game files this loads set these */
 // Checks every piece of game content for mistakes a game would trip over: `npm run check:content`.
 //   Trivia Holy Party: the questions and the final-race prompts.
 //   Spark Wars: Bluff the Bible facts, Timeline sets, the curriculum lessons, Barnabas's lines and his recordings.
-//   Bonfire Ice Breaker: the "about me" questions.
+//   Bonfire Ice Breaker: the "about me" questions. Jingle Mingle: its Christmas questions, tags, carols and crews.
 // It loads the same files the games load and exits with an error if anything is wrong.
 import fs from "node:fs";
 import path from "node:path";
@@ -109,6 +109,32 @@ BONFIRE.QUESTIONS.forEach((q, i) => {
   seenB.add(q.q);
 });
 if (BONFIRE.QUESTIONS.filter((q) => q.core && q.t !== "text").length < 8) bad("Bonfire", "needs at least 8 core questions (the ones everyone answers)");
+
+/* ---------- Jingle Mingle: the Christmas questions, Gift Tags, carols, crews ---------- */
+globalThis.window = globalThis;
+load("bonfire/christmas/questions.js");
+const seenJ = new Set();
+JM_DATA.QUESTIONS.forEach((q, i) => {
+  checked++;
+  const at = `Jingle Mingle question ${i} "${String(q.q).slice(0, 50)}"`;
+  if (!JM_DATA.CATS[q.c]) bad(at, `unknown category "${q.c}"`);
+  if (q.t === "pair" && (!Array.isArray(q.a) || q.a.length !== 2)) bad(at, "a this-or-that needs exactly 2 options");
+  else if (q.t === "pick" && (!Array.isArray(q.a) || q.a.length < 3 || q.a.length > 4)) bad(at, "a pick-one needs 3 or 4 options");
+  else if (q.t === "yes" && !q.find) bad(at, "a yes/no needs `find` (how a yes reads in Mingle Bingo)");
+  else if (q.t === "text" && !q.hint) bad(at, "a typed answer needs a `hint`");
+  else if (!["pair", "pick", "yes", "text"].includes(q.t)) bad(at, `unknown type "${q.t}"`);
+  if ((q.t === "pair" || q.t === "pick") && (!Array.isArray(q.finds) || q.finds.length !== q.a.length)) bad(at, "needs `finds`, one per option (or null), for Mingle Bingo");
+  if ((q.a || []).some((x) => x.length > 32)) bad(at, "an option is longer than 32 characters (too long for a phone button)");
+  if (seenJ.has(q.q)) bad(at, "asked twice");
+  seenJ.add(q.q);
+});
+if (JM_DATA.QUESTIONS.filter((q) => q.core && q.t !== "text").length < 6) bad("Jingle Mingle", "needs at least 6 core questions");
+if (JM_DATA.QUESTIONS.filter((q) => q.t === "text").length < 4) bad("Jingle Mingle", "needs at least 4 typed questions (for Whose Is It?)");
+const tagWords = JM_DATA.TAGS.flat().concat(JM_DATA.TRIO);
+if (new Set(tagWords).size !== tagWords.length) bad("Jingle Mingle", "a Gift Tag word is used twice (each half must have exactly one match)");
+if (JM_DATA.TAGS.length < 40) bad("Jingle Mingle", "needs at least 40 Gift Tags (80 people)");
+for (const n of [3, 4, 5, 6]) if (JM_DATA.CAROLS.filter((c) => c.length === n).length < 2) bad("Jingle Mingle", `needs at least 2 carols of ${n} words (Carol Crews)`);
+if (JM_DATA.CREWS.length < 20) bad("Jingle Mingle", "needs at least 20 crew ornaments (80 people)");
 
 /* Barnabas: every line the code asks for exists; recordings exist for every line; recorded files exist. */
 const code = ["spark/core.js", ...fs.readdirSync(path.join(ROOT, "spark")).filter((f) => f.endsWith(".js") && f !== "core.js" && f !== "host-lines.js").map((f) => "spark/" + f)]

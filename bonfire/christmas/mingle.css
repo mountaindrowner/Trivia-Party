@@ -1,0 +1,104 @@
+/* Jingle Mingle on the phone (mingle.js, and the Bonfire phone page in a Jingle Mingle room): a snowy night,
+   candy-cane red and evergreen, gold for the good moments. Mountains of Christmas for the big words. */
+html[data-mode="christmas"] { --xr: #e0303c; --xg: #1f8f4a; --xgold: #f2c14e; --xsnow: #f4f8ff; --xink: #0b1a2e; }
+html[data-mode="christmas"] body {
+  background: radial-gradient(circle at 20% 0%, rgba(255, 220, 150, 0.18), transparent 40%),
+    radial-gradient(rgba(255, 255, 255, 0.85) 1.4px, transparent 2px) 0 0 / 44px 50px, radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.6px) 22px 26px / 58px 46px,
+    linear-gradient(#0b1a2e, #112d4a 55%, #143b33) fixed;
+  animation: jmSnow 14s linear infinite;
+}
+@keyframes jmSnow { to { background-position: 0 0, 0 500px, 22px 526px, 0 0; } }
+html[data-mode="christmas"]:root body::before { display: none; }
+html[data-mode="christmas"] :is(h1, h2, .big) { font-family: "Mountains of Christmas", "Georgia", serif; font-weight: 700; letter-spacing: 0.01em; }
+html[data-mode="christmas"] h1 { color: var(--xgold); text-shadow: 0 0 20px rgba(242, 193, 78, 0.6), 2px 2px 0 var(--xink); font-size: 46px; }
+html[data-mode="christmas"] h2 { color: var(--xsnow); font-size: 34px; }
+html[data-mode="christmas"] button:not(.ghost, .jm-key, .jm-sq, .jm-person, .jm-carol) {
+  background: repeating-linear-gradient(-45deg, #e0303c 0 14px, #c21f2c 14px 28px); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 5px 0 #7d0f18, 0 10px 24px rgba(224, 48, 60, 0.35); border: 0; }
+html[data-mode="christmas"] .choices button { background: linear-gradient(#1f8f4a, #176e39); }
+html[data-mode="christmas"] .choices button:nth-child(even) { background: linear-gradient(#e0303c, #b71f2b); }
+/* Your name on top, small: the game is what matters. */
+html[data-mode="christmas"] .me { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 14px; border-radius: 18px; background: rgba(11, 26, 46, 0.65); border: 2px solid rgba(242, 193, 78, 0.5); }
+html[data-mode="christmas"] .me .face { font-size: 30px; }
+html[data-mode="christmas"] .me .name { font-size: 22px; }
+html[data-mode="christmas"] .header { background: rgba(242, 193, 78, 0.15); border-color: rgba(242, 193, 78, 0.5); color: #ffe6a8; }
+html[data-mode="christmas"] .prompt { background: rgba(11, 26, 46, 0.55); border-color: rgba(242, 193, 78, 0.35); }
+
+/* ---------- The mixer screens ---------- */
+.jm { display: grid; gap: 14px; text-align: center; color: #f4f8ff; }
+.jm h2 { margin: 0; }
+.jm-eyebrow { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #f2c14e; }
+.jm-goal { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.jm-small { margin: 0; font-size: 14px; color: #c9d6ea; line-height: 1.35; }
+.jm-note { margin: 0; padding: 8px 12px; border-radius: 12px; font-weight: 800; background: rgba(242, 193, 78, 0.15); border: 1px solid rgba(242, 193, 78, 0.5); }
+.jm-note.bad { background: rgba(224, 48, 60, 0.18); border-color: #e0303c; animation: jmShake 0.35s; }
+.jm-note.good { background: rgba(47, 174, 90, 0.2); border-color: #2fae5a; }
+@keyframes jmShake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* A gift tag, hanging on a string. */
+.jm-tag { position: relative; display: grid; justify-items: center; gap: 2px; margin: 8px auto 0; padding: 18px 26px 16px; min-width: 70%; border-radius: 16px 16px 16px 16px;
+  background: linear-gradient(160deg, #fff8e8, #f3e2bf); color: #5a2a10; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); transform: rotate(-3deg); animation: jmSwing 3s ease-in-out infinite; }
+.jm-tag::before { content: ""; position: absolute; top: 10px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #112d4a; box-shadow: inset 0 0 0 3px #d9b77a; }
+.jm-string { position: absolute; top: -34px; left: 50%; width: 3px; height: 46px; background: #e0303c; }
+.jm-tag small { margin-top: 16px; font-size: 12px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #a0673a; }
+.jm-tag b { font: 700 46px/1 "Mountains of Christmas", Georgia, serif; color: #b71f2b; }
+.jm-tag span { font-size: 15px; font-weight: 700; color: #7a4a2a; }
+.jm-who .jm-face { font-size: 48px; line-height: 1; margin-top: 4px; }
+@keyframes jmSwing { 50% { transform: rotate(3deg); } }
+.jm-mine { display: grid; justify-items: center; padding: 10px; border-radius: 16px; background: rgba(11, 26, 46, 0.6); border: 2px dashed rgba(242, 193, 78, 0.6); }
+.jm-mine small { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #f2c14e; }
+.jm-mine b { font: 700 54px/1.05 "Outfit", sans-serif; color: #fff; letter-spacing: 0.08em; }
+.jm-mine span { font-size: 13px; color: #c9d6ea; }
+
+/* The number pad. */
+.jm-entry { display: grid; gap: 8px; justify-items: center; }
+.jm-slots { display: flex; gap: 10px; }
+.jm-slots span { width: 58px; height: 66px; display: grid; place-items: center; border-radius: 14px; font: 800 38px "Outfit", sans-serif; background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(255, 255, 255, 0.25); color: #7c8aa6; }
+.jm-slots span.on { color: #fff; border-color: #f2c14e; background: rgba(242, 193, 78, 0.15); }
+.jm-pad { display: grid; grid-template-columns: repeat(3, 76px); gap: 8px; }
+.jm-pad.sent { opacity: 0.4; pointer-events: none; }
+html .jm .jm-key { min-height: 56px; padding: 0; font: 800 26px "Outfit", sans-serif; border-radius: 14px; border: 0; color: #0b1a2e; background: linear-gradient(#ffffff, #dfe7f2); box-shadow: 0 4px 0 #8a9ab3; }
+html .jm .jm-key.back { background: linear-gradient(#ffd9dc, #f5aab0); }
+html .jm .jm-key:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a9ab3; }
+
+/* Carol Crews: your crew's ornament and your word. */
+.jm-orn { display: grid; justify-items: center; gap: 4px; }
+.jm-orn-icon { display: grid; place-items: center; width: 110px; height: 110px; border-radius: 50%; font-size: 58px; background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--cc) 30%, color-mix(in srgb, var(--cc) 60%, #000)); box-shadow: 0 0 40px color-mix(in srgb, var(--cc) 70%, transparent); animation: jmSwing 3s ease-in-out infinite; }
+.jm-orn b { font: 700 32px "Mountains of Christmas", Georgia, serif; color: var(--cc); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5); }
+.jm-word { display: grid; justify-items: center; padding: 12px; border-radius: 16px; background: #fff8e8; color: #5a2a10; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+.jm-word small { font-size: 12px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #a0673a; }
+.jm-word b { font: 800 44px/1.1 "Outfit", sans-serif; color: #b71f2b; }
+.jm-carols { display: grid; gap: 8px; }
+html .jm .jm-carol { min-height: 50px; padding: 10px 14px; text-align: left; font: 700 17px "Outfit", sans-serif; border-radius: 14px; border: 2px solid rgba(255, 255, 255, 0.2); background: rgba(11, 26, 46, 0.65); color: #fff; box-shadow: none; }
+html .jm .jm-carol.picked { border-color: #f2c14e; background: rgba(242, 193, 78, 0.2); }
+.jm-done { margin: 0; padding: 14px; border-radius: 16px; font-size: 20px; font-weight: 800; background: rgba(47, 174, 90, 0.25); border: 2px solid #2fae5a; }
+
+/* Mingle Bingo. */
+.jm-card { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px; border-radius: 18px; background: linear-gradient(#e0303c, #9e1622); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+html .jm .jm-sq { position: relative; min-height: 104px; padding: 6px; display: grid; align-content: center; gap: 4px; font: 700 13px/1.2 "Outfit", sans-serif; border-radius: 12px; border: 0; background: #fff8e8; color: #3a1a08; box-shadow: none; text-align: center; }
+html .jm .jm-sq.free { background: #1f8f4a; color: #fff; font-size: 15px; }
+html .jm .jm-sq.got { background: #f2c14e; color: #3a1a08; }
+html .jm .jm-sq.line { background: #2fae5a; color: #fff; animation: jmPop 0.5s ease-out; }
+.jm-sq b { font-size: 12px; font-weight: 800; }
+@keyframes jmPop { from { transform: scale(0.8); } }
+.jm-picker { position: fixed; z-index: 60; inset: 0; display: grid; align-items: end; background: rgba(5, 12, 24, 0.7); }
+.jm-picker-in { display: grid; gap: 10px; max-height: 86vh; padding: 18px 16px 24px; border-radius: 22px 22px 0 0; background: #112d4a; border-top: 3px solid #f2c14e; overflow: hidden; }
+.jm-picker-q { font: 700 26px "Mountains of Christmas", Georgia, serif; color: #f2c14e; }
+.jm-search { font: 700 18px "Outfit", sans-serif; padding: 12px; border-radius: 12px; border: 0; }
+.jm-people { display: grid; gap: 6px; overflow-y: auto; max-height: 46vh; }
+html .jm-picker .jm-person { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; font: 700 18px "Outfit", sans-serif; border-radius: 12px; border: 0; background: rgba(255, 255, 255, 0.08); color: #fff; box-shadow: none; text-align: left; }
+html .jm-picker .jm-person.used { opacity: 0.45; }
+.jm-person span { font-size: 24px; }
+
+/* Found each other! */
+.jm-burst { font-size: 64px; animation: jmPop 0.6s cubic-bezier(.2, 1.6, .4, 1); }
+.jm-with { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.jm-with span { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25); font-weight: 800; }
+.jm-with i { font-style: normal; font-size: 22px; }
+.jm-common { padding: 10px 14px; border-radius: 14px; background: rgba(47, 174, 90, 0.18); border: 1px solid rgba(47, 174, 90, 0.6); }
+.jm-common small, .jm-ask small { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #9be3b4; }
+.jm-common p { margin: 4px 0 0; font-weight: 700; }
+.jm-ask { padding: 16px; border-radius: 18px; background: #fff8e8; color: #5a2a10; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+.jm-ask small { color: #a0673a; }
+.jm-ask b { display: block; margin-top: 4px; font-size: 22px; line-height: 1.25; }
+@media (prefers-reduced-motion: reduce) { html[data-mode="christmas"] body, .jm-tag, .jm-orn-icon, .jm-burst { animation: none; } }
