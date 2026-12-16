@@ -576,6 +576,8 @@ window.JM = (() => {
     if (phase === "after") return;
     phase = "after"; step();
     box.dataset.scene = "after";
+    const cnt = box.querySelector(".topbar .count");
+    if (cnt) cnt.replaceChildren(el("span", { class: "label" }, "⛪ Service is starting"));
     show(el("section", { class: "after" }, el("div", { class: "bigtree", "aria-hidden": "true" }, "🎄"), el("h1", { class: "logo" }, "Welcome. Merry Christmas."), el("p", { class: "big" }, "Service is starting.")));
     host.quiet();
   }

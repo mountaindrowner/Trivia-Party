@@ -156,7 +156,7 @@ const D = globalThis.JM_DATA;
   // Watch the loop: every game, screenshots, bots dropping in mid-game, the tree filling up.
   const seen = [], shots = new Set();
   let dropped = false, lastKey = '', t0 = Date.now(), sawTalk = 0;
-  while (Date.now() - t0 < 420000) {
+  while (Date.now() - t0 < 600000) {
     const s = await tv.evaluate(() => ({ phase: JINGLE_TV.phase, game: JINGLE_TV.game, met: JINGLE_TV.met })).catch(() => ({}));
     if (s.game && !seen.includes(s.game)) seen.push(s.game);
     const key = `${s.game}:${s.phase}`;

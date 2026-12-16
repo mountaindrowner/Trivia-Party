@@ -9,6 +9,9 @@ html[data-mode="christmas"] body {
 }
 @keyframes jmSnow { to { background-position: 0 0, 0 500px, 22px 526px, 0 0; } }
 html[data-mode="christmas"]:root body::before { display: none; }
+/* Screens update often here (a bingo card after every tap): a quick fade, no blur. */
+html[data-mode="christmas"]:root main > * { animation: jmFade 0.25s ease-out both; }
+@keyframes jmFade { from { opacity: 0.4; } }
 html[data-mode="christmas"] :is(h1, h2, .big) { font-family: "Mountains of Christmas", "Georgia", serif; font-weight: 700; letter-spacing: 0.01em; }
 html[data-mode="christmas"] h1 { color: var(--xgold); text-shadow: 0 0 20px rgba(242, 193, 78, 0.6), 2px 2px 0 var(--xink); font-size: 46px; }
 html[data-mode="christmas"] h2 { color: var(--xsnow); font-size: 34px; }
