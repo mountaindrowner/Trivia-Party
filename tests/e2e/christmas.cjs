@@ -1,5 +1,6 @@
 // Jingle Mingle: the Christmas pre-service mixer. The TV, 1 real phone and bots that drop in over time (some join
-// mid-game), through every game in the loop, then the wrap-up before service.
+// mid-game), through every game in the loop, then the wrap-up before service. SMOKE=1 (for the live site): the first
+// two games, then the wrap-up.
 //   node tests/e2e/christmas.cjs <base> <screenshot dir> [bots at the start] [bots who drop in later]
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -174,19 +175,22 @@ const D = globalThis.JM_DATA;
     // Bingo is long: let it go a while, then move on.
     if (s.game === 'bingo' && /play/.test(s.phase || '') && !s.skipAt) { await sleep(25000); await tv.evaluate(() => JINGLE_TV.skip()); }
     if (seen.length >= 6 && !s.game) break;
+    // SMOKE=1 (the live site): the first game is enough; skip ahead to the wrap-up.
+    if (process.env.SMOKE && seen.length >= 2) break;
     sawTalk = st.talk;
     await sleep(800);
   }
   clearInterval(pump);
   console.log(`       games played: ${seen.join(' → ')} · connections: ${await tv.evaluate(() => JINGLE_TV.met)} · ${Math.round((Date.now() - t0) / 1000)}s`);
-  check(['tags', 'room', 'crews', 'whose', 'bingo', 'twins'].every((g) => seen.includes(g)), 'all six games played: Gift Tags, Room Check, Carol Crews, Whose Is It?, Mingle Bingo, Christmas Twins');
-  check(sawTalk > 10, `people found each other and got something to talk about (${sawTalk} talk cards)`);
+  if (!process.env.SMOKE) check(['tags', 'room', 'crews', 'whose', 'bingo', 'twins'].every((g) => seen.includes(g)), 'all six games played: Gift Tags, Room Check, Carol Crews, Whose Is It?, Mingle Bingo, Christmas Twins');
+  const few = process.env.SMOKE ? 2 : 10; // the live check plays just the first game, often with only a few ready yet
+  check(sawTalk >= few, `people found each other and got something to talk about (${sawTalk} talk cards)`);
   const met = await tv.evaluate(() => JINGLE_TV.met), orns = await tv.$$eval('.side .orn', (o) => o.length);
-  check(met >= FIRST && orns === met, `every connection hung an ornament on the tree (${met} connections, ${orns} ornaments)`);
+  check(met >= (process.env.SMOKE ? 1 : FIRST) && orns === met, `every connection hung an ornament on the tree (${met} connections, ${orns} ornaments)`);
   const late = bots.slice(FIRST);
   check(late.every((x) => x.did.size >= 3), `people who dropped in mid-game answered their questions (${late.map((x) => x.did.size).join(',')})`);
-  check(late.some((x) => [...x.did].some((k) => /^[fblsl]/.test(k))) , 'and then played in the games after that');
-  check(phoneSaw.find && phoneSaw.crew && phoneSaw.bingo, `the real phone showed the mixers: a tag or match with a number pad${phoneSaw.crew ? ', a crew word' : ''}${phoneSaw.bingo ? ', a bingo card' : ''}`);
+  if (!process.env.SMOKE) check(late.some((x) => [...x.did].some((k) => /^[fblsl]/.test(k))), 'and then played in the games after that');
+  if (!process.env.SMOKE) check(phoneSaw.find && phoneSaw.crew && phoneSaw.bingo, `the real phone showed the mixers: a tag or match with a number pad${phoneSaw.crew ? ', a crew word' : ''}${phoneSaw.bingo ? ', a bingo card' : ''}`);
 
   // The wrap-up: every phone says who you met; the TV says Merry Christmas.
   await tv.evaluate(() => JINGLE_TV.finale());
